@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>МГУ имени М. В. Ломоносова — концепт главной</title>
+<meta name="claude:search" content="Концепт главной страницы МГУ для десктопа. Главное здание, в окнах которого при прокрутке зажигается свет, горизонтальная лента истории, поиск по факультетам, выбор маршрута для посетителя и новости.">
+<link href="https://fonts.googleapis.com/css2?family=Prata&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0d1a33;--paper:#f3f4f1;--red:#86182c;--gold:#d5a752;--stone:#cdb892;color-scheme:light}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--ink)}
+body{font:18px/1.55 'Golos Text',system-ui,sans-serif;color:var(--ink);background:var(--ink)}
+#c{width:1440px;margin:0 auto;background:var(--paper)}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,.d{font-family:Prata,Georgia,serif;font-weight:400;line-height:1.1}
+h2{font-size:68px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+nav{position:fixed;top:0;left:50%;width:1440px;transform:translateX(-50%);z-index:9;display:flex;align-items:center;gap:40px;padding:22px 64px;color:#fff;transition:background .35s,padding .35s}
+nav.on{background:var(--ink);padding-block:14px}
+nav b{font:400 30px Prata,serif;margin-right:auto}
+nav a{font-size:16px;background:linear-gradient(var(--gold),var(--gold)) 0 100%/0 1px no-repeat;transition:background-size .35s}
+nav a:hover{background-size:100% 1px}
+#hero{height:250vh;color:#fff}
+.stick{position:sticky;top:0;height:100vh;overflow:hidden}
+.sky{position:absolute;inset:0;background:linear-gradient(#4d79ab,#a9c1d6 60%,#ecd9b8)}
+#dusk{background:linear-gradient(#070d1f,#1b2550 50%,#86304a 82%,#d98a55);opacity:0}
+h1{position:absolute;top:130px;width:100%;text-align:center;font-size:96px;white-space:nowrap;will-change:transform}
+h1 span{display:block;overflow:hidden;padding-bottom:8px}
+h1 i{display:block;font-style:normal;animation:up 1.2s cubic-bezier(.16,1,.3,1) both}
+h1 b{font-weight:400}h1 b:first-child{text-align:right}h1 b:last-child{text-align:left}h1 small{display:grid;grid-template-columns:1fr 1fr;gap:64px;font-size:36px;margin-top:8px;animation:fade 1s .5s both}
+#bld{overflow:visible;position:absolute;bottom:0;width:100%;height:82vh;max-height:720px;animation:rise 1.6s cubic-bezier(.16,1,.3,1) both}
+.say{position:absolute;bottom:32px;width:360px;background:#0d1a33e6;padding:22px 26px;z-index:2;text-shadow:0 1px 12px #000a;will-change:opacity}
+#s1{left:40px}#s2{right:40px;opacity:0}
+.say .d{display:block;font-size:44px;margin-bottom:8px}
+@keyframes up{from{transform:translateY(110%)}}
+@keyframes fade{from{opacity:0}}
+@keyframes rise{from{transform:translateY(90px);opacity:0}}
+section.p{padding:140px 64px}
+.head{display:grid;grid-template-columns:1fr 440px;align-items:end;gap:80px;margin-bottom:64px}
+.rv{opacity:0;transform:translateY(40px);transition:opacity .9s,transform .9s cubic-bezier(.16,1,.3,1)}
+.rv.in{opacity:1;transform:none}
+.who{display:flex;border-bottom:1px solid #0d1a3333}
+.who button{flex:1;background:none;border:0;border-bottom:3px solid transparent;padding:18px 0;font:400 28px Prata,serif;color:#0d1a3388;cursor:pointer;transition:.3s}
+.who button[aria-selected=true]{color:var(--red);border-color:var(--red)}
+#routes{display:grid;grid-template-columns:repeat(3,1fr);min-height:230px}
+#routes a{padding:36px 40px 36px 0;margin-right:40px;border-bottom:1px solid #0d1a3322;animation:rise .6s both;transition:color .3s,border-color .3s}
+#routes a:hover{color:var(--red);border-color:var(--red)}
+#routes .d{display:block;font-size:32px;margin-bottom:10px}
+#hist{height:340vh;background:var(--ink);color:#fff}
+#hist h2{padding:110px 64px 0}
+#track{display:flex;width:max-content;padding:70px 64px 0;will-change:transform}
+.ev{width:600px;padding:0 60px 0 0;border-top:1px solid var(--stone);position:relative}
+.ev:before{content:"";position:absolute;top:-6px;width:11px;height:11px;border-radius:50%;background:var(--gold)}
+.ev .d{display:block;font-size:170px;color:var(--stone);line-height:1.3}
+.ev h3{font-size:30px;margin-bottom:14px}
+.ev p{max-width:420px;opacity:.82}
+#q{width:100%;background:none;border:0;border-bottom:2px solid var(--ink);padding:14px 0;font:inherit;font-size:24px}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:56px}
+.cols h3{font-size:26px;color:var(--red);padding-bottom:18px;border-bottom:2px solid var(--red)}
+.f{display:block;padding:13px 0;border-bottom:1px solid #0d1a3322;font-size:20px;transition:padding .35s,background .35s,color .35s}
+.f:hover{background:var(--ink);color:#fff;padding-left:18px}
+.f[hidden]{display:none}
+#none{margin-top:30px}
+.nums{display:flex;justify-content:space-between;margin-top:100px}
+.nums b{display:block;font:400 120px/1.2 Prata,serif;color:var(--red)}
+#news{background:#fff}
+.grid{display:grid;grid-template-columns:620px 1fr;gap:80px}
+.lead{background:var(--ink);color:#fff;padding:56px;display:flex;flex-direction:column;justify-content:flex-end;min-height:600px;position:relative;overflow:hidden}
+.lead svg{position:absolute;right:-90px;top:-90px;width:480px;fill:none;stroke:var(--gold);transition:transform 1.4s cubic-bezier(.16,1,.3,1)}
+.lead:hover svg{transform:rotate(60deg) scale(1.12)}
+.lead h3{font-size:44px;margin:12px 0 20px}
+.n{display:grid;grid-template-columns:110px 1fr;padding:26px 0;border-bottom:1px solid #0d1a3322;transition:transform .35s,color .35s}
+.n:hover{transform:translateX(14px);color:var(--red)}
+.n h3{font-size:25px;line-height:1.35}
+time{font-size:15px;opacity:.7}
+#in{background:var(--red);color:#fff}
+ol{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #fff5;counter-reset:s}
+li{counter-increment:s;padding:32px 36px 0 0}
+li:before{content:counter(s);font:400 64px Prata,serif;color:var(--gold)}
+li h3{font-size:28px;margin:12px 0}
+.btn{display:inline-block;margin-top:64px;padding:20px 40px;background:#fff;color:var(--red);font-weight:600;transition:background .3s,transform .3s}
+.btn:hover{background:var(--gold);color:var(--ink);transform:translateY(-4px)}
+footer{background:var(--ink);color:#fff;padding:110px 64px 48px}
+footer .d{font-size:88px}
+footer div:last-child{display:flex;gap:48px;margin-top:80px;padding-top:28px;border-top:1px solid #fff3;font-size:16px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+</style>
+<style>
+:root{--r:32px;--rs:22px;--pill:99px;--e:cubic-bezier(.16,1,.3,1);--sh:0 24px 60px -28px #0d1a3366}
+nav{top:16px;width:1360px!important;padding:12px 16px 12px 32px;gap:4px;border-radius:var(--pill);background:#0d1a3344;border:1px solid #fff3;backdrop-filter:blur(16px)}
+nav.on{background:#0d1a33e8;padding-block:8px}
+nav a{position:relative;z-index:1;padding:10px 20px;border-radius:var(--pill);background:none;transition:background .3s}
+nav a:hover{background:#fff1}
+#ind{position:absolute;left:0;top:50%;height:44px;margin-top:-22px;width:0;opacity:0;border-radius:var(--pill);background:#86182c;transition:transform .6s var(--e),width .6s var(--e),opacity .3s}
+#bld{transition:translate .8s var(--e)}
+.cloud{position:absolute;width:520px;height:110px;border-radius:50%;background:#fff6;filter:blur(36px);animation:drift 26s ease-in-out infinite alternate}
+.star{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;animation:tw 3s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translateX(340px)}}@keyframes tw{to{opacity:.15}}
+.cta{position:absolute;top:292px;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:96px;z-index:2}
+.cta a{animation:rise 1s var(--e) .8s both}.cta a:first-child{justify-self:end}.cta a+a{justify-self:start;animation-delay:.95s}
+.cta a,.btn{display:inline-block;padding:15px 34px;border-radius:var(--pill);font-weight:600;background:#fff;color:var(--red);box-shadow:var(--sh);transition:scale .3s var(--e),translate .3s var(--e),background .3s}
+.cta a+a{background:#ffffff1f;color:#fff;border:1px solid #fff6;backdrop-filter:blur(12px)}
+.cta a:hover,.btn:hover{translate:0 -4px;transform:none}.cta a:active,.btn:active,button:active{scale:.95}
+.btn{margin-top:64px;padding:20px 44px}
+.say{border-radius:var(--rs);border:1px solid #fff2;background:#0d1a33b8;backdrop-filter:blur(14px)}
+#who,#hist,#fac,#news,#in,footer{position:relative;border-radius:48px 48px 0 0;margin-top:-48px}
+#who{background:var(--paper);z-index:2}#hist{z-index:2}
+#fac{background:radial-gradient(circle at 90% 0,#d5a75233,transparent 40%),var(--paper);z-index:3}
+#news,#in,footer{z-index:4}
+.who{border:0;background:#fff;padding:8px;border-radius:var(--pill);box-shadow:var(--sh);margin-bottom:28px}
+.who button{border:0;border-radius:var(--pill);font-size:24px}
+.who button[aria-selected=true]{background:var(--red);color:#fff}
+#routes{gap:24px}
+#routes a{margin:0;padding:40px;border:0;border-radius:var(--r);background:#fff;box-shadow:var(--sh);transition:translate .5s var(--e),background .4s,color .4s}
+#routes a:first-child{background:var(--ink);color:#fff}
+#routes a:hover{translate:0 -10px;background:var(--red);color:#fff}
+.ev{width:600px;margin-right:32px;padding:44px 48px;min-height:430px;border:1px solid #fff2;border-radius:var(--r);background:#ffffff0a;opacity:.45;scale:.94;transition:opacity .6s,scale .7s var(--e),background .6s}
+.ev:before{display:none}
+.ev.on{opacity:1;scale:1;background:linear-gradient(145deg,#86182ccc,#ffffff0d)}
+.ev .d{font-size:140px;transition:color .6s}.ev.on .d{color:#ffd98a}
+#years{display:flex;gap:10px;padding:36px 64px 0}
+#years button,#chips button{font:inherit;cursor:pointer;border-radius:var(--pill);padding:12px 28px;border:1px solid #fff4;background:none;color:inherit;transition:background .35s,color .35s,scale .2s}
+#years button.on{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+#hist h2{padding-top:120px}#track{padding-top:44px}
+#q{border:1px solid #0d1a3322;border-radius:var(--pill);background:#fff;padding:20px 32px;font-size:20px;box-shadow:var(--sh)}
+#chips{display:flex;gap:12px;margin:-24px 0 40px}
+#chips button{border-color:#0d1a3333}#chips button.on{background:var(--ink);color:#fff}
+.cols{gap:24px;align-items:start}
+.cols>div{background:#ffffffcc;border:1px solid #fff;border-radius:var(--r);padding:32px 20px 20px;box-shadow:var(--sh)}
+.cols>div[hidden]{display:none}
+.cols h3{border:0;padding:0 16px 16px}
+.cols.one{grid-template-columns:1fr}.cols.one>div{display:grid;grid-template-columns:repeat(3,1fr);column-gap:12px}.cols.one h3{grid-column:1/-1}
+.f{position:relative;border:0;border-radius:var(--rs);padding:13px 16px;font-size:19px;transition:scale .4s var(--e),background .3s,color .3s,box-shadow .3s}
+.f:after{content:"Открыть сайт МГУ";display:block;font-size:14px;max-height:0;opacity:0;overflow:hidden;transition:max-height .45s var(--e),opacity .35s}
+.f:hover,.f:focus-visible{padding-left:16px;scale:1.045;box-shadow:var(--sh);z-index:1}
+.f:hover:after,.f:focus-visible:after{max-height:24px;opacity:.75}
+.nums{gap:24px}.nums p{flex:1;padding:36px 40px;border-radius:var(--r);background:#fff;box-shadow:var(--sh)}
+.lead{border-radius:var(--r);background:radial-gradient(circle at 80% 15%,#86182c,transparent 60%),var(--ink);transition:translate .5s var(--e),box-shadow .5s}
+.lead:hover{translate:0 -8px;box-shadow:0 40px 70px -30px #0d1a33aa}
+.lead svg{animation:spin 60s linear infinite}@keyframes spin{to{rotate:360deg}}
+.n{grid-template-columns:120px 1fr;gap:24px;align-items:center;border:0;border-radius:var(--r);padding:16px;margin-bottom:12px;transition:translate .5s var(--e),background .35s,box-shadow .35s}
+.n:hover{transform:none;translate:10px 0;background:#f3f4f1;box-shadow:var(--sh)}
+.pic{display:block;height:112px;border-radius:var(--rs);overflow:hidden}
+.pic svg{width:100%;height:100%;transition:scale .8s var(--e),rotate .8s var(--e)}
+.n:hover .pic svg{scale:1.25;rotate:8deg}
+.n time{display:block}.n h3{font-size:22px}
+li{margin-right:20px;margin-top:-1px;padding:32px;border-radius:var(--r);background:#ffffff14;border:1px solid #fff2;transition:translate .5s var(--e),background .35s,opacity .7s}
+li:hover{translate:0 -10px;background:#ffffff26}
+ol{border:0;gap:4px}
+.rv.in li,.rv.in>p,.rv.in>div{animation:rise .9s var(--e) both}
+.rv.in>:nth-child(2){animation-delay:.12s}.rv.in>:nth-child(3){animation-delay:.24s}.rv.in>:nth-child(4){animation-delay:.36s}
+footer{overflow:hidden}
+footer:after{content:"";position:absolute;right:-120px;top:-160px;width:480px;height:480px;border-radius:50%;background:radial-gradient(#86182c,transparent 68%);animation:drift 14s ease-in-out infinite alternate;pointer-events:none}
+footer div{position:relative;z-index:1}
+</style>
+<style>
+html,body{background:var(--paper)}
+#c{width:100%;overflow-x:clip}
+nav{top:calc(16px + env(safe-area-inset-top,0px));width:min(1360px,100% - 80px)!important}
+#menu{display:contents}#bur{display:none}
+section.p{padding-inline:max(64px,50% - 656px)}
+footer{padding-inline:max(64px,50% - 656px);padding-bottom:calc(48px + env(safe-area-inset-bottom,0px))}
+#hist h2,#years,#track{padding-left:max(64px,50% - 656px)}
+h2{font-size:clamp(32px,4.72vw,68px)}
+h1{font-size:min(96px,6.6vw)}h1 small{font-size:clamp(18px,2.5vw,36px)}
+@media(min-width:768px) and (max-height:760px){#hist h2{padding-top:96px}#years{padding-top:20px}#track{padding-top:24px}.ev{min-height:340px;padding-block:24px}.ev .d{font-size:100px}}
+@media(max-width:1439px){
+ section.p{padding:112px 40px}footer{padding-inline:40px}#hist h2,#years,#track{padding-left:40px}
+ .grid{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px}.nums b{font-size:96px}
+}
+@media(max-width:1180px){ol{grid-template-columns:1fr 1fr;gap:16px}li{margin:0}.who button{font-size:20px}}
+@media(max-width:1023px){
+ nav{top:calc(10px + env(safe-area-inset-top,0px));width:calc(100% - 20px)!important;padding:8px 8px 8px 22px;background:#0d1a33e6;backdrop-filter:none}
+ #ind{display:none}
+ #bur{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:7px;width:48px;height:48px;border:0;border-radius:50%;background:#ffffff1f;cursor:pointer}
+ #bur i{width:20px;height:2px;border-radius:2px;background:#fff;transition:transform .4s var(--e)}
+ .open #bur i:first-child{transform:translateY(4.5px) rotate(45deg)}.open #bur i:last-child{transform:translateY(-4.5px) rotate(-45deg)}
+ #menu{display:grid;position:absolute;top:calc(100% + 8px);left:0;right:0;max-height:75vh;overflow:auto;padding:10px;border-radius:28px;background:#0d1a33;box-shadow:var(--sh);opacity:0;visibility:hidden;translate:0 -12px;transition:opacity .3s,translate .45s var(--e),visibility .3s}
+ .open #menu{opacity:1;visibility:visible;translate:0}
+ nav #menu a{padding:14px 18px;font-size:18px}nav a[aria-current]{background:var(--red)}
+ .head{grid-template-columns:1fr;gap:24px;margin-bottom:40px}
+ h1 small{display:flex;justify-content:center;gap:.35em}h1 b{display:inline}
+ .grid{grid-template-columns:1fr}.grid>div{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:start}.lead{min-height:420px}
+ .cols{grid-template-columns:1fr 1fr}.cols.one{grid-template-columns:1fr}.cols.one>div{grid-template-columns:1fr 1fr}
+ .who{flex-wrap:wrap;border-radius:28px}.who button{flex:1 0 30%;padding:12px 4px;min-height:48px}
+ .say,.cta a+a{backdrop-filter:none}.cloud{filter:none;background:radial-gradient(closest-side,#fff7,transparent)}
+ .ev{width:520px}
+}
+@media(max-width:767px){
+ section.p{padding:88px 18px 96px}footer{padding:88px 20px calc(40px + env(safe-area-inset-bottom,0px))}
+ #who,#hist,#fac,#news,#in,footer{border-radius:32px 32px 0 0;margin-top:-32px}
+ h1{top:96px;white-space:normal;font-size:min(11vw,64px)}h1 i{padding-inline:8px}
+ #bld{height:50vh}
+ .cta{top:calc(170px + 22vw);display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:0 10px}.cta a{padding:13px 18px;font-size:15px}
+ .say{width:auto;left:16px!important;right:16px!important;bottom:calc(16px + env(safe-area-inset-bottom,0px));padding:14px 18px;font-size:15px}.say .d{font-size:26px;margin-bottom:2px}
+ #routes{grid-template-columns:1fr;gap:12px}#routes a{padding:24px}
+ .stick{position:static}#hero .stick{position:sticky;top:0}
+ #hist h2{padding:80px 20px 0}#years{padding:24px 18px 0;flex-wrap:wrap;gap:8px}#years button{padding:12px 18px}
+ #track{display:block;width:auto;transform:none!important;margin-left:24px;padding:32px 18px 80px 22px;border-left:1px solid #cdb89266}
+ .ev{width:auto;min-height:0;margin:0 0 16px;padding:24px;scale:1;opacity:.6;border-top:1px solid #fff2}
+ .ev:before{display:block;top:36px;left:-29px}.ev .d{font-size:64px}.ev h3{font-size:24px}
+ #q{width:100%;font-size:17px;padding:16px 24px}
+ #chips{flex-wrap:wrap;gap:8px;margin:-12px 0 24px}#chips button{padding:12px 18px}
+ .cols,.cols.one>div{grid-template-columns:1fr}
+ .nums{flex-direction:column;gap:12px;margin-top:48px}.nums p{padding:24px}.nums b{font-size:72px}
+ .grid>div{grid-template-columns:1fr}.lead{min-height:400px;padding:28px}.lead h3{font-size:30px}
+ .n{grid-template-columns:76px minmax(0,1fr);gap:16px;padding:10px 0}.pic{height:76px}.n h3{font-size:18px}.n:hover{translate:0}
+ ol{grid-template-columns:1fr}.btn{display:block;text-align:center;margin-top:32px;padding:18px 20px}
+ footer .d{font-size:clamp(34px,11vw,64px)}footer div:last-child{flex-direction:column;gap:4px;margin-top:40px}footer a{padding:12px 0}
+ .head a{display:inline-block;padding:12px 0}
+}
+.lead>time,.lead>h3,.lead>p{position:relative}@media(max-width:767px){.lead svg{opacity:.4}}
+@media(hover:none){.f:hover{scale:1}.f:active{scale:.97;background:var(--ink);color:#fff}#routes a:active,.n:active,.lead:active{scale:.98}}
+</style>
+</head>
+<body>
+<div id="c">
+<nav><b>МГУ</b><a href="#who">Вам сюда</a><a href="#hist">История</a><a href="#fac">Факультеты</a><a href="#news">Наука и новости</a><a href="#in">Поступление</a></nav>
+
+<header id="hero"><div class="stick">
+<div class="sky"></div><div class="sky" id="dusk"></div>
+<h1><span><i>Московский университет</i></span><small><b>имени М. В.</b><b>Ломоносова</b></small></h1>
+<svg id="bld" viewBox="0 0 1440 720" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Главное здание МГУ на Воробьёвых горах"></svg>
+<div class="say" id="s1"><span class="d">С 1755 года</span>Первый университет России.</div>
+<div class="say" id="s2"><span class="d">Свет не гаснет</span>Лаборатории, библиотеки, общежития: университет живёт и после лекций.</div>
+</div></header>
+
+<section class="p" id="who">
+<div class="head rv"><h2>Кто вы?</h2><p>Выберите себя и получите три нужные ссылки вместо трёхсот.</p></div>
+<div class="who" role="tablist"></div><div id="routes" role="tabpanel"></div>
+</section>
+
+<section id="hist"><div class="stick">
+<h2>271 год за одну прокрутку</h2>
+<div id="track">
+<article class="ev"><span class="d">1755</span><h3>Указ Елизаветы Петровны</h3><p>Проект Ломоносова, представленный И. И. Шуваловым, стал университетом. Открылись три факультета: философский, юридический и медицинский.</p></article>
+<article class="ev"><span class="d">1812</span><h3>Пожар и возвращение</h3><p>Здание на Моховой сгорело в московском пожаре. Его восстановил архитектор Доменико Жилярди.</p></article>
+<article class="ev"><span class="d">1940</span><h3>Имя Ломоносова</h3><p>Университет получил имя учёного, с чьего проекта он начинался.</p></article>
+<article class="ev"><span class="d">1953</span><h3>Воробьёвы горы</h3><p>Открылся новый комплекс с высотным Главным зданием. Его силуэт знают и те, кто здесь не учился.</p></article>
+<article class="ev"><span class="d">2026</span><h3>Сегодня</h3><p>МГУ и «Росатом» подписали соглашение о стратегическом партнёрстве.</p></article>
+</div></div></section>
+
+<section class="p" id="fac">
+<div class="head rv"><h2>Найдите свой факультет</h2><input id="q" type="search" placeholder="Например, физический" aria-label="Поиск факультета"></div>
+<div class="cols rv"></div><p id="none" hidden>Такого факультета в этом списке нет. Попробуйте часть названия, например «био».</p>
+<div class="nums rv"><p><b data-n="40">40</b>факультетов</p><p><b data-n="15">15</b>научно-исследовательских институтов</p><p><b data-n="3">3</b>факультета было в 1755 году</p></div>
+</section>
+
+<section class="p" id="news">
+<div class="head rv"><h2>Что нового в университете</h2><p><a href="https://msu.ru/news/">Все новости на msu.ru</a></p></div>
+<div class="grid rv">
+<a class="lead" href="https://msu.ru/news/"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="90"/><ellipse cx="100" cy="100" rx="90" ry="34"/><ellipse cx="100" cy="100" rx="34" ry="90"/><ellipse cx="100" cy="100" rx="90" ry="34" transform="rotate(45 100 100)"/></svg><time>25 декабря 2026</time><h3>Нейросеть точнее выделяет новообразования на снимках УЗИ</h3><p>Исследователи Центра ИИ МГУ учли, как признаки расположены на изображении.</p></a>
+<div>
+<a class="n" href="https://msu.ru/news/"><time>22 декабря</time><h3>Учёный совет присудил главные награды университета: в их числе премии имени М. В. Ломоносова</h3></a>
+<a class="n" href="https://msu.ru/news/"><time>17 декабря</time><h3>МГУ и «Росатом» стали стратегическими партнёрами</h3></a>
+<a class="n" href="https://msu.ru/news/"><time>14 декабря</time><h3>Цифровой гербарий МГУ получил Премию Рунета</h3></a>
+<a class="n" href="https://msu.ru/news/"><time>Декабрь</time><h3>ВМК изучает обмен энергией между океаном и атмосферой</h3></a>
+</div></div></section>
+
+<section class="p" id="in">
+<div class="head rv"><h2>Поступить в МГУ</h2><p>Сроки, баллы и программы экзаменов публикует Центральная приёмная комиссия.</p></div>
+<ol class="rv"><li><h3>Факультет</h3><p>Выберите направление и изучите его программы.</p></li><li><h3>Правила приёма</h3><p>Проверьте экзамены и сроки на свой год поступления.</p></li><li><h3>Документы</h3><p>Подайте заявление в установленные сроки.</p></li><li><h3>Испытания</h3><p>Сдайте вступительные и следите за конкурсными списками.</p></li></ol>
+<a class="btn rv" href="https://cpk.msu.ru/">Открыть сайт приёмной комиссии</a>
+</section>
+
+<footer><p class="d">До встречи на&nbsp;Воробьёвых горах</p><div><span>Концепт-редизайн, не официальный сайт</span><a href="https://msu.ru">msu.ru</a><a href="https://cpk.msu.ru/">Приёмная комиссия</a><a href="#c">Наверх</a></div></footer>
+</div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],NS='http://www.w3.org/2000/svg';
+const svg=$('#bld'),lights=[];
+function el(t,a,p=svg){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e}
+for(let i=0;i<8;i++)lights.push(el('g',{fill:'#ffd98a',opacity:0}));
+const dark=el('g',{});svg.prepend(dark);
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const wins=[],blocks=[];
+function block(x,y,w){
+ const id=blocks.push([x,y,w])-1;
+ el('rect',{x,y,width:w,height:720-y,fill:'#cdb892'},dark);
+ el('rect',{x:x-4,y,width:w+8,height:6,fill:'#e8d9b8'},dark);
+ el('rect',{x:x+w*.65,y:y+6,width:w*.35,height:714-y,fill:'#0d1a33',opacity:.13},dark);
+ for(let i=x+8;i<x+w-8;i+=13)for(let j=y+18;j<668;j+=19){
+  const a={x:i,y:j,width:5,height:10};el('rect',{...a,fill:'#3d3a45'},dark);
+  wins.push([id,a]);
+ }
+}
+const spire=(x,base,top,w)=>el('path',{d:`M${x-w} ${base}L${x} ${top}L${x+w} ${base}Z`,fill:'#e0c58c'},dark);
+for(const s of[-1,1]){
+ const m=(d,w,y)=>block(s<0?720-d-w:720+d,y,w),cx=d=>720+s*d;
+ m(560,100,500);m(420,140,568);m(330,96,420);m(150,180,515);
+ m(348,60,388);spire(cx(378),388,320,14);spire(cx(610),500,440,16);
+}
+[[570,300,448],[620,200,318],[645,150,268],[670,100,225],[692,56,194]].forEach(b=>block(b[0],b[2],b[1]));
+for(const x of[628,812]){el('rect',{x:x-13,y:282,width:26,height:40,fill:'#cdb892'},dark);spire(x,282,228,13)}
+spire(720,196,62,24);
+el('circle',{cx:720,cy:56,r:13,fill:'none',stroke:'#e0c58c','stroke-width':4},dark);
+el('path',{d:'M720 45l3 8h8l-6 5 2 9-7-5-7 5 2-9-6-5h8z',fill:'#ffe3a1'},dark);
+for(const [id,a] of wins)if(rnd()<.65&&!blocks.some(([x,y,w],n)=>n>id&&a.x+5>x&&a.x<x+w&&a.y+10>y))el('rect',a,lights[rnd()*8|0]);
+for(const g of lights)svg.appendChild(g);
+el('path',{d:'M-900 720V668H0Q120 640 240 670T480 672T720 684T960 670T1200 672T1440 660H2340V720Z',fill:'#0b1526'});
+
+const R={'Абитуриент':[['Приём','Правила, сроки и экзамены','https://cpk.msu.ru/'],['Факультеты','Найдите своё направление','#fac'],['Как поступить','Четыре шага к зачислению','#in']],
+'Студент':[['Факультеты','Расписание и учебные части','#fac'],['Новости','Что происходит в университете','#news'],['Сайт МГУ','Документы и службы','https://msu.ru']],
+'Учёный':[['Исследования','Свежие результаты','#news'],['Конференции','Научные события МГУ','https://conf.msu.ru'],['Факультеты','Найдите коллег','#fac']],
+'Родитель':[['Приём','Документы и сроки','https://cpk.msu.ru/'],['История','Куда поступает ваш ребёнок','#hist'],['Этапы','Что и в каком порядке','#in']],
+'Партнёр':[['Сотрудничество','Пример: МГУ и «Росатом»','#news'],['Наука','Разработки факультетов','#fac'],['Контакты','Официальный сайт','https://msu.ru']]};
+const tabs=$('.who');
+Object.keys(R).forEach(k=>{const b=document.createElement('button');b.role='tab';b.textContent=k;b.onclick=()=>pick(k);tabs.appendChild(b)});
+function pick(k){$$('.who button').forEach(b=>b.setAttribute('aria-selected',b.textContent===k));
+ $('#routes').innerHTML=R[k].map((r,i)=>`<a href="${r[2]}" style="animation-delay:${i*80}ms"><span class="d">${r[0]}</span>${r[1]}</a>`).join('')}
+pick('Абитуриент');
+
+const F={'Естественные и точные науки':'Механико-математический|Вычислительной математики и кибернетики|Физический|Химический|Биологический|Почвоведения|Геологический|Географический|Наук о материалах|Фундаментальной медицины','Гуманитарные науки':'Философский|Исторический|Филологический|Журналистики|Искусств|Иностранных языков и регионоведения|Институт стран Азии и Африки|Педагогического образования','Общество и управление':'Юридический|Экономический|Психологический|Социологический|Государственного управления|Мировой политики|Глобальных процессов|Политологии'};
+$('.cols').innerHTML=Object.entries(F).map(([h,l])=>`<div><h3>${h}</h3>${l.split('|').map(n=>`<a class="f" href="https://msu.ru">${n}</a>`).join('')}</div>`).join('');
+$('#q').oninput=e=>{const v=e.target.value.trim().toLowerCase();let n=0;$$('.f').forEach(a=>{a.hidden=!a.textContent.toLowerCase().includes(v);n+=!a.hidden});$('#none').hidden=n>0};
+
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');io.unobserve(e.target);
+ if(!calm)e.target.querySelectorAll('[data-n]').forEach(b=>{let t0;const step=t=>{t0??=t;const k=Math.min(1,(t-t0)/1400);b.textContent=Math.round(b.dataset.n*(1-(1-k)**3));k<1&&requestAnimationFrame(step)};requestAnimationFrame(step)})}),{threshold:.05});
+$$('.rv').forEach(e=>io.observe(e));
+
+let lw=0;
+function fit(){const w=innerWidth,v=Math.max(innerHeight,560),m=w<768;
+ if(w!==lw||w>=1024){lw=w;$$('#hero .stick').forEach(e=>e.style.height=v+'px');$('#hero').style.height=v*(m?2:2.5)+'px';
+  $('#hist .stick').style.height=m?'auto':v+'px';$('#hist').style.height=m?'auto':innerHeight*3.4+'px'}
+ svg.setAttribute('preserveAspectRatio',w/svg.clientHeight<2?'xMidYMax slice':'xMidYMax meet')}
+addEventListener('resize',fit);fit();
+const prog=e=>{const r=e.getBoundingClientRect();return Math.max(0,Math.min(1,-r.top/(r.height-innerHeight)))};
+let h=0,t=0;
+(function loop(){
+ const k=calm?1:.09;
+ h+=(prog($('#hero'))-h)*k;t+=(prog($('#hist'))-t)*k;
+ $('#dusk').style.opacity=Math.min(1,h*1.5);
+ lights.forEach((g,i)=>g.setAttribute('opacity',Math.max(0,Math.min(1,h*11-i))));
+ $('h1').style.transform=`translateY(${-h*50}px)`;
+ $('#s1').style.opacity=Math.max(0,1-h*3);$('#s2').style.opacity=Math.max(0,Math.min(1,h*4-2));
+ $('#track').style.transform=`translateX(${-t*Math.max(0,$('#track').offsetWidth-$('#c').clientWidth)}px)`;
+ $('nav').classList.toggle('on',$('#hero').getBoundingClientRect().bottom<80);
+ requestAnimationFrame(loop)
+})();
+</script>
+<script>
+(()=>{
+const mk=(h,c,css)=>{const e=document.createElement('span');e.className=c;e.style.cssText=css;h.appendChild(e)};
+const day=$('.sky'),night=$('#dusk');
+[[80,150],[820,300]].forEach(([x,y],i)=>mk(day,'cloud',`left:${x}px;top:${y}px;animation-delay:-${i*11}s`));
+for(let i=0;i<50;i++)mk(night,'star',`left:${(i*277)%1440/14.4}%;top:${(i*113)%52}%;animation-delay:-${i%7*.45}s`);
+$('#hero .stick').insertAdjacentHTML('beforeend','<div class="cta"><a href="#in">Поступить в МГУ</a><a href="#fac">Найти факультет</a></div>');
+const hero=$('#hero .stick'),cta=$('.cta');
+if(!calm)hero.onpointermove=e=>{if(e.pointerType!=="mouse")return;const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;$('#bld').style.translate=`${-x*28}px ${Math.max(0,-y*12)}px`;$$('.sky').forEach(k=>k.style.scale=1.06);$$('.sky').forEach(k=>k.style.translate=`${x*18}px ${y*10}px`)};
+addEventListener('scroll',()=>{const o=Math.max(0,1-scrollY/innerHeight*3);cta.style.opacity=o;cta.style.visibility=o?'visible':'hidden'},{passive:true});
+
+const nav=$('nav'),links=$$('nav a');mk(nav,'','');const ind=nav.lastChild;ind.id='ind';
+let cur;
+const spy=()=>{const a=links.filter(l=>$(l.getAttribute('href')).getBoundingClientRect().top<innerHeight*.4).pop();
+ if(a===cur)return;cur=a;links.forEach(l=>l.toggleAttribute('aria-current',l===a));
+ ind.style.opacity=a?1:0;if(a){ind.style.width=a.offsetWidth+'px';ind.style.transform=`translateX(${a.offsetLeft}px)`}};
+addEventListener('scroll',spy,{passive:true});addEventListener('resize',()=>{cur=null;spy()});spy();
+
+const evs=$$('.ev'),yr=document.createElement('div');yr.id='years';
+evs.forEach((ev,i)=>{const b=document.createElement('button');b.textContent=ev.querySelector('.d').textContent;
+ b.onclick=()=>{const h=$('#hist');if(innerWidth<768){ev.scrollIntoView({behavior:calm?'auto':'smooth',block:'center'});return}scrollTo({top:scrollY+h.getBoundingClientRect().top+(h.getBoundingClientRect().height-innerHeight)*i/(evs.length-1),behavior:'smooth'})};yr.appendChild(b)});
+$('#hist h2').after(yr);
+let last=-1;
+const act=()=>{const i=innerWidth<768?Math.max(0,evs.filter(e=>e.getBoundingClientRect().top<innerHeight*.6).length-1):Math.round(prog($('#hist'))*(evs.length-1));if(i===last)return;last=i;
+ evs.forEach((e,n)=>e.classList.toggle('on',n===i));[...yr.children].forEach((b,n)=>b.classList.toggle('on',n===i))};
+addEventListener('scroll',act,{passive:true});addEventListener('resize',act);act();
+
+const menu=document.createElement('div');menu.id='menu';menu.append(...links);
+const bur=document.createElement('button');bur.id='bur';bur.setAttribute('aria-label','Меню');bur.innerHTML='<i></i><i></i>';nav.append(bur,menu);
+const open=v=>{nav.classList.toggle('open',v);bur.setAttribute('aria-expanded',v)};open(false);
+bur.onclick=()=>open(!nav.classList.contains('open'));menu.onclick=()=>open(false);
+addEventListener('keydown',e=>e.key==='Escape'&&open(false));addEventListener('pointerdown',e=>nav.contains(e.target)||open(false));
+const cols=$('.cols'),groups=[...cols.children],chips=document.createElement('div');chips.id='chips';
+['Все',...groups.map(g=>g.querySelector('h3').textContent)].forEach((t,i)=>{const b=document.createElement('button');b.textContent=t;if(!i)b.className='on';
+ b.onclick=()=>{[...chips.children].forEach(c=>c.className=c===b?'on':'');groups.forEach((g,n)=>g.hidden=i>0&&n!==i-1);cols.classList.toggle('one',i>0);find()};chips.appendChild(b)});
+cols.before(chips);
+const q=$('#q'),base=q.oninput;
+function find(){base({target:q});$('#none').hidden=$$('.f').some(a=>!a.hidden&&!a.parentNode.hidden)}
+q.oninput=find;
+
+const art=['<circle cx="60" cy="56" r="30"/><path d="M45 82l-8 24 23-12 23 12-8-24"/>','<circle cx="44" cy="56" r="28"/><circle cx="76" cy="56" r="28"/>','<path d="M60 100V20M60 50Q30 48 28 22Q58 24 60 50M60 72Q92 70 94 42Q62 46 60 72"/>','<path d="M0 45q30-24 60 0t60 0M0 66q30-24 60 0t60 0M0 87q30-24 60 0t60 0"/>'];
+const bg=['#86182c','#0d1a33','#2f5d50','#28548a'];
+$$('.n').forEach((n,i)=>{const body=document.createElement('div');body.append(...n.childNodes);
+ n.innerHTML=`<span class="pic" style="background:${bg[i]}"><svg viewBox="0 0 120 112" fill="none" stroke="#ffd98a" stroke-width="2" aria-hidden="true">${art[i]}</svg></span>`;n.appendChild(body)});
+})();
+</script>
+</body>
+</html>
